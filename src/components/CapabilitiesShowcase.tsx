@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DemoVideoPlayer } from './DemoVideoPlayer';
 
-export function CapabilitiesShowcase({ onNavigateObrigado }: { onNavigateObrigado: () => void }) {
+export function CapabilitiesShowcase() {
   const [mixerImgFailed, setMixerImgFailed] = useState(false);
   const [synthImgFailed, setSynthImgFailed] = useState(false);
 
@@ -378,10 +378,6 @@ export function CapabilitiesShowcase({ onNavigateObrigado }: { onNavigateObrigad
           </div>
           <a
             href="/obrigado"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateObrigado();
-            }}
             className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-300 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-cyan-300"
           >
             Entrar no Grupo de Lançamento

@@ -1,11 +1,7 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
-interface NavbarProps {
-  onNavigateObrigado: () => void;
-}
-
-export function Navbar({ onNavigateObrigado }: NavbarProps) {
+export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -48,10 +44,6 @@ export function Navbar({ onNavigateObrigado }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="/obrigado"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateObrigado();
-            }}
             className="inline-flex min-h-10 items-center justify-center rounded-lg bg-cyan-400 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-cyan-300 active:scale-[0.99] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
             Entrar no Grupo

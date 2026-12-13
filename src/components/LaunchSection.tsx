@@ -51,7 +51,7 @@ export function downloadLaunchCalendarReminder(): void {
   URL.revokeObjectURL(url);
 }
 
-export function LaunchSection({ onNavigateObrigado }: { onNavigateObrigado: () => void }) {
+export function LaunchSection() {
   const [countdown, setCountdown] = useState<TimeRemaining>(getTimeRemaining);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
@@ -144,10 +144,6 @@ export function LaunchSection({ onNavigateObrigado }: { onNavigateObrigado: () =
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="/obrigado"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateObrigado();
-                }}
                 className="inline-flex min-h-12 items-center justify-center rounded-lg bg-cyan-400 px-6 py-3 text-sm sm:text-base font-semibold text-slate-950 transition-colors hover:bg-cyan-300 active:scale-[0.99] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-cyan-300"
               >
                 Entrar no Grupo de Lançamento

@@ -43,16 +43,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigateToObrigado = () => {
-    if (!isObrigadoPath(window.location.pathname)) {
-      window.history.pushState(null, '', '/obrigado');
-    }
-    setShowObrigado(true);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    const win = window as unknown as { fbq?: (...args: unknown[]) => void };
-    win.fbq?.('track', 'PageView');
-  };
-
   const navigateBackHome = () => {
     window.history.pushState(null, '', '/');
     setShowObrigado(false);
@@ -65,7 +55,7 @@ export default function App() {
 
   return (
     <div id="topo" className="min-h-screen bg-[#070A12] text-slate-100">
-      <Navbar onNavigateObrigado={navigateToObrigado} />
+      <Navbar />
 
       <main className="space-y-20 pb-20 sm:space-y-28 sm:pb-28">
         {/* First Fold: Hero with Demo Video & Launch Group CTA */}
@@ -107,10 +97,6 @@ export default function App() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
                     href="/obrigado"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateToObrigado();
-                    }}
                     className="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 sm:px-6 sm:py-3.5 text-sm sm:text-base font-semibold text-slate-950 transition-colors duration-150 hover:bg-cyan-300 active:scale-[0.99] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                   >
                     <span>Entrar no Grupo de Lançamento</span>
@@ -140,10 +126,10 @@ export default function App() {
         </section>
 
         {/* Capabilities & Engine Showcases */}
-        <CapabilitiesShowcase onNavigateObrigado={navigateToObrigado} />
+        <CapabilitiesShowcase />
 
         {/* Launch Countdown & Conversion Block */}
-        <LaunchSection onNavigateObrigado={navigateToObrigado} />
+        <LaunchSection />
       </main>
 
       {/* Quiet Footer */}
