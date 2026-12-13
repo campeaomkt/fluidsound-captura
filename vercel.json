@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/obrigado", "destination": "/index.html" },
+    { "source": "/obrigado/", "destination": "/index.html" }
+  ]
+}
