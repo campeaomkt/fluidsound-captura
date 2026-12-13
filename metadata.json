@@ -1,0 +1,6 @@
+{
+  "name": "FluidSound Player",
+  "description": "Hospedeiro de instrumentos virtuais e sintetizador de ultrabaixa latência para tocar ao vivo ou em estúdio. Grupo de Lançamento 14/12 às 20h BRT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
