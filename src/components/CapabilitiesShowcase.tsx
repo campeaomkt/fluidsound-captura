@@ -370,17 +370,17 @@ export function CapabilitiesShowcase() {
         <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-xl border border-cyan-400/25 bg-[#0B101D] p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="max-w-2xl">
             <p className="font-mono-tabular text-xs text-cyan-300">
-              Lançamento Oficial · 14/12 às 20:00 (Horário de Brasília)
+              Oferta de Lançamento por Tempo Limitado · De R$ 397,00 por R$ 197,00
             </p>
             <h3 className="mt-1.5 font-display text-lg font-semibold text-white sm:text-2xl">
-              Quer garantir a condição especial de lançamento na abertura do grupo?
+              Garanta o FluidSound Player com R$ 200,00 de desconto + Bibliotecas Bônus inclusas
             </h3>
           </div>
           <a
-            href="/obrigado"
+            href="#oferta"
             className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-300 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-cyan-300"
           >
-            Entrar no Grupo de Lançamento
+            Ver Oferta Especial
           </a>
         </div>
       </section>

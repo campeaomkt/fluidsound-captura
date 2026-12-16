@@ -22,16 +22,8 @@ export default defineConfig(() => {
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir)) {
-            const indexHtml = path.resolve(distDir, 'index.html');
-            const obrigadoDir = path.resolve(distDir, 'obrigado');
-            if (fs.existsSync(indexHtml)) {
-              fs.mkdirSync(obrigadoDir, {recursive: true});
-              fs.copyFileSync(indexHtml, path.resolve(obrigadoDir, 'index.html'));
-            }
-            if (fs.existsSync(srcAssets)) {
-              fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-            }
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
         },
       },

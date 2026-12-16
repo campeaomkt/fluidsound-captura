@@ -1,10 +1,8 @@
 import { ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { CapabilitiesShowcase } from './components/CapabilitiesShowcase';
 import { DemoVideoPlayer } from './components/DemoVideoPlayer';
-import { LaunchSection } from './components/LaunchSection';
 import { Navbar } from './components/Navbar';
-import { ObrigadoPage } from './components/ObrigadoPage';
+import { SalesConversionSections } from './components/SalesConversionSections';
 
 const HERO_SPECS = [
   {
@@ -20,45 +18,18 @@ const HERO_SPECS = [
     label: 'Órgão Hammond B-3 com Leslie 122 e 9 drawbars',
   },
   {
-    value: 'Windows e Mac',
-    label: 'Aplicativo Standalone e Plugin VST3 / CLAP para REAPER, FL Studio e Ableton',
+    value: '7 Dias de Garantia · Suporte WhatsApp',
+    label: 'Envio imediato por e-mail (chave + arquivos) e suporte personalizado no WhatsApp',
   },
 ];
 
-function isObrigadoPath(pathname: string): boolean {
-  const normalized = pathname.replace(/\/+$/, '');
-  return normalized === '/obrigado';
-}
-
 export default function App() {
-  const [showObrigado, setShowObrigado] = useState<boolean>(() =>
-    isObrigadoPath(window.location.pathname)
-  );
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setShowObrigado(isObrigadoPath(window.location.pathname));
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  const navigateBackHome = () => {
-    window.history.pushState(null, '', '/');
-    setShowObrigado(false);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  };
-
-  if (showObrigado) {
-    return <ObrigadoPage onBackHome={navigateBackHome} />;
-  }
-
   return (
     <div id="topo" className="min-h-screen bg-[#070A12] text-slate-100">
       <Navbar />
 
       <main className="space-y-20 pb-20 sm:space-y-28 sm:pb-28">
-        {/* First Fold: Hero with Demo Video & Launch Group CTA */}
+        {/* First Fold: Hero with Demo Video & Offer Anchor CTA */}
         <section
           id="demonstracao"
           className="border-b border-slate-800/70 bg-gradient-to-b from-[#0B101D] to-[#070A12] pt-5 pb-10 sm:pt-12 sm:pb-20"
@@ -68,7 +39,7 @@ export default function App() {
               {/* Copy Block */}
               <div className="order-1 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
                 <p className="font-mono-tabular text-[11px] sm:text-xs font-medium text-cyan-300">
-                  Lançamento 14/12 às 20:00 BRT · Windows e Mac · VST3 e CLAP
+                  Oferta de Lançamento · De R$ 397,00 por R$ 197,00 · Termina em breve
                 </p>
 
                 <h1 className="mt-2.5 sm:mt-3 font-display text-[1.6rem] sm:text-[clamp(2.15rem,4vw,3.35rem)] font-bold leading-[1.16] sm:leading-[1.1] tracking-tight text-white [text-wrap:balance]">
@@ -76,9 +47,9 @@ export default function App() {
                 </h1>
 
                 <p className="mt-3 sm:mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300">
-                  O FluidSound Player é um hospedeiro de instrumentos virtuais e sintetizador de
-                  ultrabaixa latência para Windows e Mac, no palco ou em estúdio. Empilhe layers com
-                  Fade Suave, use o motor Model Pro e toque o B-3 com Leslie 122 no seu teclado MIDI.
+                  Transforme seu notebook em um teclado profissional de ultrabaixa latência no
+                  Windows e Mac. Empilhe layers com Fade Suave, toque o motor Model Pro, Hammond B-3
+                  com Leslie 122 e leve dezenas de timbres e bibliotecas completas de bônus.
                 </p>
               </div>
 
@@ -92,21 +63,21 @@ export default function App() {
                 />
               </div>
 
-              {/* CTA & Event Info (below video on mobile only, under copy on tablet/desktop) */}
+              {/* CTA & Offer Info (below video on mobile only, under copy on tablet/desktop) */}
               <div className="order-3 sm:order-2 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
-                    href="/obrigado"
+                    href="#oferta"
                     className="inline-flex min-h-11 sm:min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 sm:px-6 sm:py-3.5 text-sm sm:text-base font-semibold text-slate-950 transition-colors duration-150 hover:bg-cyan-300 active:scale-[0.99] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                   >
-                    <span>Entrar no Grupo de Lançamento</span>
+                    <span>Quero Garantir com Desconto</span>
                     <ArrowRight className="h-4 w-4 shrink-0" />
                   </a>
                 </div>
 
-                <p className="mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-slate-400">
-                  Evento online dia 14/12 às 20h00 (Horário de Brasília) · Versões nativas para
-                  Windows e Mac
+                <p className="mt-2.5 sm:mt-3 font-mono-tabular text-[11px] sm:text-xs text-slate-400">
+                  De R$ 397,00 por R$ 197,00 (preço de lançamento) · Windows e Mac · 7 dias de
+                  garantia
                 </p>
               </div>
             </div>
@@ -128,8 +99,8 @@ export default function App() {
         {/* Capabilities & Engine Showcases */}
         <CapabilitiesShowcase />
 
-        {/* Launch Countdown & Conversion Block */}
-        <LaunchSection />
+        {/* Bonus, Offer (#oferta), Guarantee, Bio & FAQ */}
+        <SalesConversionSections />
       </main>
 
       {/* Quiet Footer */}
@@ -155,8 +126,11 @@ export default function App() {
             <a href="#hammond" className="transition-colors hover:text-cyan-300">
               Hammond B-3
             </a>
-            <a href="#lancamento" className="transition-colors hover:text-cyan-300">
-              Lançamento 14/12
+            <a href="#oferta" className="transition-colors hover:text-cyan-300">
+              Oferta
+            </a>
+            <a href="#faq" className="transition-colors hover:text-cyan-300">
+              Dúvidas
             </a>
           </div>
         </div>

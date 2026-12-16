@@ -5,11 +5,11 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { href: '#demonstracao', label: 'Demonstração' },
     { href: '#recursos', label: 'Recursos' },
     { href: '#sintetizador', label: 'Model Pro' },
     { href: '#hammond', label: 'Hammond B-3' },
-    { href: '#lancamento', label: 'Lançamento' },
+    { href: '#oferta', label: 'Oferta' },
+    { href: '#faq', label: 'Dúvidas' },
   ];
 
   const handleLinkClick = () => {
@@ -43,10 +43,10 @@ export function Navbar() {
         {/* Zone 3: 1 primary action (+ mobile/tablet menu trigger) */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/obrigado"
+            href="#oferta"
             className="inline-flex min-h-10 items-center justify-center rounded-lg bg-cyan-400 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-cyan-300 active:scale-[0.99] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
-            Entrar no Grupo
+            Garantir Acesso
           </a>
 
           <button
